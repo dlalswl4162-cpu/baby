@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>D-Day</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    color: white;
+
+    /* PNG 배경 */
+    background: url('your-image.png') no-repeat center center;
+    background-size: cover;
+  }
+
+  .container {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 30px 50px;
+    border-radius: 20px;
+  }
+
+  .dday {
+    font-size: 48px;
+    font-weight: bold;
+  }
+
+  .message {
+    margin-top: 10px;
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="dday" id="dday">D-Day</div>
+  <div class="message">we are waiting for hamo</div>
+</div>
+
+<script>
+  const targetDate = new Date("2026-06-26");
+
+  function updateDday() {
+    const today = new Date();
+    const diff = targetDate - today;
+    const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+
+    const ddayEl = document.getElementById("dday");
+
+    if (days > 0) {
+      ddayEl.innerText = "D-" + days;
+    } else if (days === 0) {
+      ddayEl.innerText = "D-DAY ❤️";
+    } else {
+      ddayEl.innerText = "D+" + Math.abs(days);
+    }
+  }
+
+  updateDday();
+</script>
+
+</body>
+</html>
